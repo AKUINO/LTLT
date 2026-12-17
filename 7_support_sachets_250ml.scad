@@ -27,7 +27,7 @@
 //   - mode_affichage = "2d_debits"    : Planche 2D complete pour decoupe laser DXF
 // ============================================================================
 
-mode_affichage   = "2d_debits"; // "double_etage", "simple_etage", "structure", "2d_debits"
+mode_affichage   = "structure"; // "double_etage", "simple_etage", "structure", "2d_debits"
 afficher_sachets = true;           // true = affiche les sachets PE 250 mL remplis
 afficher_cuve    = true;           // true = affiche cuve 385x327 & couvercle -12 mm
 
@@ -282,17 +282,20 @@ module planche_dxf_2d() {
     translate([530, 200]) cloison_longitudinale_2d(true);
 
     // 3. 9 Cloisons transversales (7 courantes + 2 de bord d'extremite)
-    for (i = [0 : 6]) {
+    for (i = [0 : 4]) {
         translate([800, 10 + i * 92]) cloison_transversale_2d(false);
     }
-    translate([800, 10 + 7 * 92]) cloison_transversale_2d(true);
-    translate([800, 10 + 8 * 92]) cloison_transversale_2d(true);
+    for (i = [0 : 1]) {
+        translate([1020, 10 + ((i+2) * 92)]) cloison_transversale_2d(false);
+    }
+    translate([1020, 10 ]) cloison_transversale_2d(true);
+    translate([1020, 10 + 92]) cloison_transversale_2d(true);
 
     // 4. Lames extremites (4 longues + 2 transversales) & flancs (4 transversales + 4 longues)
     for (i = [0 : 3]) translate([400 + i * 45, 300]) lame_extremite_long_2d();
-    for (i = [0 : 1]) translate([460 + i * 120, 400]) lame_extremite_trans_2d();
-    for (i = [0 : 3]) translate([380 + i * 75, 500]) lame_flanc_trans_2d();
-    for (i = [0 : 3]) translate([250 + i * 120, 600]) lame_flanc_long_2d();
+    for (i = [0 : 1]) translate([180 + i * 120, 400]) lame_extremite_trans_2d();
+    for (i = [0 : 3]) translate([380 + i * 75, 400]) lame_flanc_trans_2d();
+    for (i = [0 : 3]) translate([250 + i * 120, 500]) lame_flanc_long_2d();
 
     // 5. 4 Montants peripheriques d'empilage
     for (i = [0 : 3]) translate([10 + i * 24, 400]) montant_empilage_2d();

@@ -16,8 +16,8 @@
 //   2. Export decoupe laser : F6 (Rendu) -> Fichier -> Exporter -> DXF / SVG.
 // ============================================================================
 
-mode_affichage      = "assemblage"; // <--- CHOISIR LA VUE OU LA PIECE 2D
-coupe_enveloppes    = false;     // En mode "assemblage" : coupe uniquement les parois ext.
+mode_affichage      = "eclate"; // <--- CHOISIR LA VUE OU LA PIECE 2D
+coupe_enveloppes    = true;     // En mode "assemblage" : coupe uniquement les parois ext.
 afficher_couvercle  = true;     // En mode "assemblage" : affiche le couvercle isole
 ecart_eclate        = 130;      // Espacement en mode "eclate" (mm)
 
@@ -55,8 +55,8 @@ isolant_ep          = 40;
 diam_ext_total      = cheminee_ext_diam + 2 * isolant_ep; // 588 mm (< 625 mm chariot)
 
 // D. Ouverture frontale (-Y) & Disque porte-rechaud interieur (Option A - 4 pieds M12)
-ouverture_larg      = 360;    // Largeur ouverture frontale pour glisser le rechaud
-ouverture_haut      = 195;    // Hauteur ouverture (Z = 35 -> 230 mm)
+ouverture_larg      = 330;    // Largeur ouverture frontale pour glisser le rechaud
+ouverture_haut      = 140;    // Hauteur ouverture (Z = 35 -> 230 mm)
 plateau_diam        = 320;    // Disque interieur perfore
 plateau_ep          = 2.0;
 rebord_plateau_h    = 10;
