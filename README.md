@@ -31,6 +31,10 @@ La conception est calibrée pour les ateliers de chaudronnerie légère et de fe
 
 ## 2. Besoins des utilisateurs, Compromis techniques et Solutions
 
+<img src="docs/LTLT_IA-Design2-mail.jpeg" title="" alt="" data-align="center" />
+
+<u>Déposer ou retirer 12 bouteilles dans la cuve du pasteurisateur</u>
+
 Chaque choix d'architecture résulte d'un arbitrage explicite entre coût d'investissement, performance thermique, sécurité sanitaire et réparabilité.
 
 | Besoin opérationnel                                                                | Contrainte / Compromis d'ingénierie                                                                                                                                                                                                                                                                                                                                                                                                           | Solution retenue dans `AKUINO/LTLT`                                                                                                                                                                                                                                                                                       |
