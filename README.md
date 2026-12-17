@@ -1,4 +1,4 @@
-[English](README.en.md)  | [Nederland](README.nl.md) | Français
+[English](README.en.md)  | [Nederlands](README.nl.md) | Français
 
 # AKUINO / LTLT — Unité Modulaire de Pasteurisation Basse Température (12 L)
 
