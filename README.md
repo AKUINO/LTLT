@@ -1,8 +1,8 @@
 # AKUINO / LTLT — Unité Modulaire de Pasteurisation Basse Température (20–25 L)
 
-Système open-source de pasteurisation LTLT (*Low Temperature Long Time* : $63\text{ °C}$ pendant $30\text{ min}$ ou $68\text{ °C}$ pendant $15\text{ min}$, et montée jusqu'à $80\text{ °C}$ pour le yaourt/*Sow*) conçu pour la transformation laitière artisanale et semi-artisanale en Afrique de l'Ouest (contexte Sénégal : lait frais, *Sow*, yaourt) et adaptable aux jus ou soupes.
+Équipement "open hardware" pour la pasteurisation LTLT (*Low Temperature Long Time* : $65\text{ °C}$ pendant $30\text{ min}$ et montée jusqu'à $80\text{ °C}$ pour le yaourt/*Sow*) conçu pour la transformation fruitière (jus) ou laitière artisanale et semi-artisanale en Afrique de l'Ouest (contexte Sénégal : lait frais, *Sow*, yaourt) ou ailleurs et adaptable aux jus ou soupes.
 
-> **Statut du projet & Politique de tarification :** L'architecture matérielle, les plans OpenSCAD et le simulateur énergétique/financier sont ouverts et documentés ci-dessous. Les tarifs publics de commercialisation et les mensualités de micro-crédit sont volontairement réservés jusqu'à la réception du devis ferme de chaudronnerie locale (atelier partenaire) et la clôture du banc d'essai instrumenté sur prototype.
+> **Statut du projet & Politique de tarification :** L'architecture matérielle, les plans OpenSCAD et le simulateur énergétique/financier sont ouverts et documentés ci-dessous. La marque de commerce AKUINO est négociable sous licence .
 
 ---
 
@@ -10,11 +10,11 @@ Système open-source de pasteurisation LTLT (*Low Temperature Long Time* : $63\t
 
 ### 1.1 Profil des utilisateurs finaux
 
-* **Cible :** Petites unités de transformation laitière, coopératives villageoises et groupements féminins traitant des lots de $20\text{ à }160\text{ litres/jour}$ ($1\text{ à }2\text{ postes}$ de pasteurisation en parallèle effectuant $1\text{ à }4\text{ cycles}$ de $20\text{ L}$ chacun).
+* **Cible :** Petites unités de transformation laitière, coopératives villageoises et groupements féminins traitant des lots de $10\text{ à }100\text{ litres/jour}$ ($1\text{ à }2\text{ postes}$ de pasteurisation en parallèle effectuant $1\text{ à }8\text{ cycles}$ de $12\text{ L}$ chacun).
 * **Production dominante :** La majorité du volume transformé est destinée aux **laits fermentés acides** (*Sow*, yaourt étuvé ou brassé, $\text{pH final } \approx 4,4\text{–}4,6$), le reste étant vendu en lait frais pasteurisé.
 * **Contraintes d'exploitation :**
-  * Coût énergétique élevé (gaz butane) et accès intermittent ou absent à l'électricité (les réseaux 12 V / 220 V sont exclus des fonctions critiques).
-  * Absence d'eau sous pression réseau fiable : l'installation fonctionne avec des réserves d'eau propres (non nécessairement potables pour les circuits secondaires) en **écoulement gravitaire pur**.
+  * Absence ou coût élevé de l'électricité: utilisation de différents types de réchaud: gaz butane ou bio-gaz.
+  * Absence d'eau sous pression ou de réseau fiable : l'installation fonctionne avec des réserves d'eau propres (non nécessairement potables pour les circuits secondaires).
   * Maintenance autonome par l'opérateur sans outillage spécialisé.
 
 ### 1.2 Capacités et contraintes des fabricants locaux
@@ -24,7 +24,7 @@ La conception est calibrée pour les ateliers de chaudronnerie légère et de fe
 * **Outillage disponible :** Cisaille guillotine ou grignoteuse, rouleuse manuelle à trois rouleaux, poste à souder à l'arc (MMA) et TIG inox de base, perceuse à colonne, pince à riveter.
 * **Approvisionnement matière :**
   * **Acier noir, acier galvanisé et aluminium en feuille ($1\text{ à }2\text{ mm}$) :** Disponibles localement à coût maîtrisé.
-  * **Acier inoxydable 304 :** Coûteux et importé ; son usage est strictement cantonné aux parois en contact avec l'eau chaude du bain-marie, aux demi-couvercles et à l'agitateur.
+  * **Acier inoxydable 304 :** Coûteux et importé ; son usage est strictement cantonné aux parois en contact avec l'eau chaude du bain-marie.
   * **Plomberie et élastomères :** Raccords laiton standard en pas gaz ($1"$ / DN25) et tuyaux souples en **silicone alimentaire haute température** ($\ge 95\text{ °C}$ en continu) pour assurer des liaisons flexibles sans cintrage complexe.
 
 ---
@@ -33,14 +33,12 @@ La conception est calibrée pour les ateliers de chaudronnerie légère et de fe
 
 Chaque choix d'architecture résulte d'un arbitrage explicite entre coût d'investissement, performance thermique, sécurité sanitaire et réparabilité.
 
-| Besoin opérationnel | Contrainte / Compromis d'ingénierie | Solution retenue dans `AKUINO/LTLT` |
-| :--- | :--- | :--- |
-| **1. Pasteurisation et fermentation sans recontamination** | L'inox 304 est trop cher pour multiplier les bidons. L'aluminium artisanal est abordable et excellent conducteur ($\lambda = 237\text{ W/m}\cdot\text{K}$), mais **se corrode par piqûres au contact de l'acide lactique** ($\text{pH } 4,5$). À l'inverse, un seau en polypropylène (`PP`, code `5`) résiste à l'acide jusqu'à $85\text{ °C}$ mais conduit mal la chaleur ($\lambda = 0,22\text{ W/m}\cdot\text{K}$) et s'assouplit à chaud. | **Cuve universelle ($\varnothing\ 385 \times 420\text{ mm}$)** acceptant trois configurations sans transvasement après pasteurisation :<br>1. **Bidon Alu artisanal** ($20\text{–}25\text{ L}$, $\varnothing\ 300\text{ mm}$) nu pour le lait frais, ou doublé d'un **sachet PEHD/PP** couplé par film d'eau pour les laits fermentés.<br>2. **Bidon Inox 304 importé** ($20\text{–}25\text{ L}$).<br>3. **Seau PP alimentaire** ($\varnothing\ 330 \times 330\text{ mm}$) coiffé d'un **chapeau adaptateur alu** ($\varnothing\ 370 \rightarrow \varnothing\ 200\text{ mm}$) rigidifiant le rebord et permettant un brassage doux continu (manipulation du seau uniquement après redescente du bain-marie à $\le 43\text{ °C}$). |
-| **2. Récupération d'énergie et chauffe solaire « Sud »** | Les capteurs solaires à tubes sous vide importés (« modèle Nord ») sont coûteux et fragiles. De plus, un piquage solaire haut dans le ballon désamorce dès que le niveau d'eau baisse lors des lavages. | **Réserve verticale isolée ($40\text{ L}$ pour 1 poste ; $100\text{–}120\text{ L}$ pour 2 postes)** placée en hauteur, couplée en thermosiphon direct à un **capteur plan artisanal vitré** (caisson tôle/bois, isolant $40\text{ mm}$, tôle noire mate, serpentin cuivre/PEHD $\varnothing\ 16\text{ mm}$, vitre simple $4\text{ mm}$) posé plus bas. À l'intérieur du ballon, une **cheminée de stratification** (entrée basse à $25\text{ \%}$ de hauteur) maintient le thermosiphon amorcé même à faible niveau, tandis qu'une **aspiration flottante** puise toujours la strate supérieure la plus chaude. |
-| **3. Eau de lavage à température maîtrisée** | L'eau stockée en haut de la réserve atteint $70\text{–}80\text{ °C}$ (risque de brûlure et de déformation des pots plastiques au lavage). | **Double robinet mélangeur de lavage en façade** (une sortie commune, deux manettes) : la manette chaude puise via le flotteur de surface, la manette froide/tiède puise au point bas absolu du ballon. |
-| **4. Écoulements rapides sans réseau sous pression** | Sous faible hauteur de chute ($30\text{ à }80\text{ cm}$), les petits diamètres ($\varnothing\ 12\text{–}15\text{ mm}$) génèrent trop de pertes de charge et piègent des bulles d'air. | **Tuyauterie gravitaire large en $1"$ (DN25, $\varnothing\ 25\text{ mm}$ int.)** en tuyaux souples silicone $95\text{ °C}$, avec injection de l'eau froide par le point bas via une **colonne verticale ouverte ($\varnothing\ 63\text{ mm}$)** formant vase communicant et casse-pression. |
-| **5. Dosage précis de l'eau selon le volume de lait ($10\text{ à }20\text{ kg}$)** | Selon que le bidon est absent (pré-remplissage chaud) ou immergé, la hauteur d'eau dans la cuve change pour un même volume. | **Colonne latérale fixe ($\varnothing\ 63\text{ mm}$) graduée de `1` à `10`** + **fiche de correspondance papier plastifiée** indiquant pour chaque poids de lait le chiffre à viser *à vide* et *avec bidon*. |
-| **6. Tenue aux gaz de combustion, brûleur et sondes** | Les gaz de la cheminée annulaire ($22\text{ mm}$) sortent à $150\text{–}200\text{ °C}$ en périphérie du couvercle ; un brûleur intégré est complexe à réparer. | **Demi-couvercles sandwichs incombustibles ($20\text{ mm}$)** en tôles fines d'inox ($1\text{ mm}$) rivetées autour d'une âme isolante rigide ($18\text{ mm}$) + **réchaud gaz fonte du commerce** glissé sous un trépied à pare-vent ouvert + **thermomètre numérique à double sonde filaire** passant par le sommet (bain-marie + tige creuse de l'agitateur). |
+| Besoin opérationnel                                                                | Contrainte / Compromis d'ingénierie                                                                                                                                                                                                                                                                                                                                                                                                           | Solution retenue dans `AKUINO/LTLT`                                                                                                                                                                                                                                                                                                                      |
+|:---------------------------------------------------------------------------------- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Pasteurisation et fermentation sans recontamination**                         | L'inox 304 est trop cher pour multiplier les bidons. L'aluminium artisanal est abordable et excellent conducteur ($\lambda = 237\text{ W/m}\cdot\text{K}$), mais **se corrode par piqûres au contact de l'acide lactique** ($\text{pH } 4,5$). À l'inverse, un seau en polypropylène (`PP`, code `5`) résiste à l'acide jusqu'à $85\text{ °C}$ mais conduit mal la chaleur ($\lambda = 0,22\text{ W/m}\cdot\text{K}$) et s'assouplit à chaud. | **Cuve universelle ($\varnothing\ 385 \times 320\text{ mm}$)** acceptant des futs, des seaux ou un panier pour bouteilles.<br/>Sur les bouteilles, on peut mettre un lest qui fixe leur espacement et qui les stabilisent.<br/>Dans le panier, on peut aussi mettre des réceptacles pour espacer des sachets à pasteuriser.                              |
+| **2. Récupération d'énergie**                                                      | On choisit de conserver l'énergie par récipient (et non par une circulation d'eau chaude): ceux-ci ont intérêt à être couverts et isolés. Une réserve d'eau chauffée à l'énergie solaire (ou autre) peut être utile mais n'est pas obligatoire.                                                                                                                                                                                               | **Seau de pré-chauffe / pré-refroidissement** permet de préchauffer les récipients AVANT d'entrer dans la cuve et de les prérefroidir APRÈS.<br/>D'autres seaux d'eau froide servent à ramener les récipients près de la température de la pièce avant mise au frigo.                                                                                    |
+| **3. Dosage précis de l'eau selon le volume de lait ($10\text{ à }20\text{ kg}$)** | Selon que les récipents sont absents (pré-remplissage chaud) ou immergés, la hauteur d'eau dans la cuve change pour un même volume.                                                                                                                                                                                                                                                                                                           | **Règle fixe dans la cuve graduée de `1` à `10`** + **fiche de correspondance papier plastifiée** indiquant pour chaque quantité de lait le chiffre à viser *à vide* et *avec récipients*.                                                                                                                                                               |
+| **4. Tenue aux gaz de combustion, brûleur et sondes**                              | Les gaz de la cheminée annulaire ($22\text{ mm}$) sortent à $150\text{–}200\text{ °C}$ en périphérie du couvercle ; un brûleur intégré est complexe à réparer.                                                                                                                                                                                                                                                                                | **Couvercle sandwich incombustible ($20\text{ mm}$)** en tôles fines d'inox ($1\text{ mm}$) rivetées autour d'une âme isolante rigide ($18\text{ mm}$) + **réchaud gaz fonte du commerce** glissé sous un trépied à pare-vent ouvert + **thermomètre numérique à double sonde filaire** passant par le sommet (bain-marie + tige creuse de l'agitateur). |
 
 ---
 
@@ -85,40 +83,42 @@ flowchart LR
 
 ---
 
-## 4. Structure du Dépôt et Modules OpenSCAD (`cad/`)
+## 4. Structure du Dépôt et Modules OpenSCAD (`fichiers .scad`)
 
-### 4.1 Conception mécanique paramétrique (`cad/`)
+### 4.1 Conception mécanique paramétrique
 
-L'ensemble de la conception mécanique est découpé en **cinq scripts OpenSCAD autonomes**. Chaque script intègre en tête de fichier un sélecteur `mode_affichage` permettant de basculer instantanément entre :
+L'ensemble de la conception mécanique est découpé en **différents scripts OpenSCAD autonomes**. Chaque script intègre en tête de fichier un sélecteur `mode_affichage` permettant de basculer instantanément entre :
+
 * `"assemblage"` : Vue montée complète (avec option de coupe pour inspecter les organes internes).
 * `"eclate"` : Vue éclatée 3D pour l'atelier de montage.
 * `"2d_..."` : Développés à plat à la fibre neutre prêts pour l'export **DXF / SVG** (*F6 → Fichier → Exporter*).
+1. **`2_....scad` :** Cuve bain-marie inox $\varnothing\ 385 \times 320\text{ mm}$, cheminée annulaire de fumées ($22\text{ mm}$), isolation laine de roche $40\text{ mm}$ sous pare-vapeur alu cerclé, trépied à pare-vent ouvert pour réchaud gaz fonte amovible, couvercle sandwich et règle graduée.
 
-1. **`cad/1_pasteurisateur_ltlt.scad` :** Cuve bain-marie inox $\varnothing\ 385 \times 420\text{ mm}$, cheminée annulaire de fumées ($22\text{ mm}$), isolation laine de roche $40\text{ mm}$ sous pare-vapeur alu cerclé, trépied à pare-vent ouvert pour réchaud gaz fonte amovible, demi-couvercles sandwichs et colonne de niveau graduée $\varnothing\ 63\text{ mm}$.
-2. **`cad/2_agitateur_et_chapeau_seau.scad` :** Agitateur-piston manuel inox (disque perforé $\varnothing\ 160\text{ mm}$, tige creuse porte-sonde $\varnothing\ 12\text{ mm}$, cloche télescopique sanitaire $\varnothing\ 32\text{ mm}$) et chapeau adaptateur aluminium ($\varnothing\ 370 \rightarrow \varnothing\ 200\text{ mm}$) pour seau PP $20\text{ L}$.
-3. **`cad/3_reserve_eau_chaude.scad` :** Ballon vertical atmosphérique isolé fixé sur consoles murales, cheminée interne de stratification (piquage bas à $25\text{ \%}$), aspiration flottante interne, double robinet mélangeur de lavage en façade et capteur solaire plan artisanal vitré en thermosiphon.
-4. **`cad/4_source_eau_froide.scad` :** Réservoir d'eau propre surélevé sur châssis métallique ($H = 650\text{ mm}$) avec collecteur $1"$ à double vanne (alimentation basse de la colonne de refroidissement et puisage rinçage).
-5. **`cad/5_pompe_transfert_amovible.scad` :** Pompe manuelle haute température ($85\text{ °C}$) démontable sans outil (corps inox $\varnothing\ 54\text{ mm}$, clapets à bille inox/PTFE, joint piston silicone $95\text{ °C}$) et flotteur d'aspiration de surface.
+2. **`1_....scad` :** Panier en fils inox $\varnothing\ 374 \times 230\text{ mm}$ avec poignées pour dépot / retrait facile de tout le contenu
 
-### 4.2 Simulation énergétique, tarification et incertitudes (`sim/`)
+3. **`6_....scad` :** Masque pour maintenir en place 12 bouteilles dans le panier. D'autres masques peuvent être utiles pour d'autres emballages.
 
-* **`sim/simulateur_ltlt_roi.py` :** Script Python autonome (bibliothèque standard uniquement) modélisant le bilan thermique et hydrique saison sèche / saison des pluies ($160\text{ L/jour}$), la structure de rétribution des acteurs de la filière coopérative et une **analyse Monte-Carlo ($10\,000\text{ scénarios}$ sur intervalles de confiance à $80\ \%$)** pour borner les risques de coût et le temps de retour sur investissement.
+4. **`7_....scad` :** Réseau de réceptacles pour mettre jusqu'à 44 sachets de 250mL (deux niveaux de 22 sachets) soit 11 litres. 
+
+### 4.2 Simulation énergétique, tarification et incertitudes (`ROI/`)
+
+* **`ROI/simulateur_ltlt_roi.py` :** Script Python autonome (bibliothèque standard uniquement) modélisant le bilan thermique et hydrique saison sèche / saison des pluies ($160\text{ L/jour}$), la structure de rétribution des acteurs de la filière coopérative et une **analyse Monte-Carlo ($10\,000\text{ scénarios}$ sur intervalles de confiance à $80\ \%$)** pour borner les risques de coût et le temps de retour sur investissement.
 * **`docs/nomenclature_debits.md` :** Tableaux complets des cotes de débit tôle à la fibre neutre (repères DXF) et liste d'achats plomberie/quincaillerie.
 
 ---
 
-## 5. Protocole d'Exploitation Rapide (Cycle Type 20 L)
+## 5. Protocole d'Exploitation Rapide (Cycle Type 12 L)
 
-1. **Pré-remplissage chaud :** Consulter la fiche plastifiée (*repère à vide*), ouvrir la vanne de la réserve solaire pour remplir la cuve en eau chaude, allumer le réchaud gaz.
-2. **Immersion et chauffe :** Descendre le bidon (ou le seau PP coiffé de son chapeau alu) dans le bain-marie, poser les deux demi-couvercles sandwichs et l'agitateur-piston équipé de sa sonde. Monter le lait à **$63\text{ °C}$** ($30\text{ min}$), **$68\text{ °C}$** ($15\text{ min}$) ou **$80\text{ °C}$** (yaourt/*Sow*) en brassant doucement.
-3. **Refroidissement et récupération d'énergie :** Couper le gaz. Actionner la pompe à main pour remonter l'eau chaude de surface vers la réserve murale tout en ouvrant progressivement l'arrivée d'eau froide par le bas de la colonne graduée jusqu'à ramener le lait à **$43\text{ °C}$** (ensemencement yaourt/*Sow*) ou **$< 30\text{ °C}$** (lait frais).
-4. **Ensemencement sans transvasement :** Retirer l'agitateur (et le chapeau alu le cas échéant), ensemencer directement dans le récipient et fermer son couvercle d'origine pour l'étuvage.
+1. **Remplissage du bain-marie :** Consulter la fiche plastifiée (*repère à vide*), ajouter de l'eau propre (chaude si possible) pour remplir la cuve en eau chaude selon le volume requis, mettre l'alarme de la sonde à la valeur de consigne désirée + 3°C, allumer le réchaud gaz.
+2. **Immersion et chauffe :** Descendre le panier ou les récipients inox dans le bain-marie, poser le couvercle. Monter le lait à **$65\text{ °C}$** ($30\text{ min}$) ou **$75\text{ °C}$** (yaourt/*Sow*) ou **$80\text{ °C}$** (yaourt/*Sow*) en tournant le panier de temps en temps pour brasser doucement. Diminuer l'intensité du réchaud quand on est arrivé à température.
+3. **Refroidissement et récupération d'énergie :** Couper le gaz. Transporter le panier ou les récipients vers le seau de pré-chauffage/pré-refroidissement. Puis le transférer vers un seau à la température de la pièce jusqu'à ramener le lait à **$43\text{ °C}$** (ensemencement yaourt/*Sow*) ou **$< 30\text{ °C}$** (lait frais à mettre au frigo).
+4. **Ensemencement sans transvasement :** Avant de serrer le bouchon des bouteilles ou en ouvrant partiellement les récipients, ensemencer directement dans le récipient et fermer son couvercle d'origine pour l'étuvage.
 
 ---
 
 ## 6. Paternité, Licences Open-Source et Avis de Marque
 
-* **Architecture matérielle :** Pasteurisateur bain-marie isolé LTLT ($20\text{ L}$) et périphériques modulaires
+* **Architecture matérielle :** Pasteurisateur bain-marie isolé LTLT ($12\text{ L}$)
 * **Conception initiale & paternité :** Christophe Dupriez — **AKUINO** ([https://www.akuino.net](https://www.akuino.net))
 * **Licence matérielle (plans CAO, scripts OpenSCAD, nomenclature) :** [CERN-OHL-S v2](https://ohwr.org/cern_ohl_s_v2.txt) (*CERN Open Hardware Licence — Strongly Reciprocal*)
 * **Licence documentaire (guides, manuels, simulateur et schémas) :** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (*Creative Commons Attribution — Partage à l'Identique 4.0 International*)
