@@ -1,3 +1,5 @@
+[English](README.en.md) | [Français](README.md) | [Nederland](README.nl.md)
+
 # AKUINO / LTLT — Unité Modulaire de Pasteurisation Basse Température (12 L)
 
 Équipement "open hardware" pour la pasteurisation LTLT (*Low Temperature Long Time* : $65\text{ °C}$ pendant $30\text{ min}$ et montée jusqu'à $80\text{ °C}$ pour le yaourt/*Sow*) conçu pour la transformation fruitière (jus) ou laitière artisanale et semi-artisanale en Afrique de l'Ouest (contexte Sénégal : lait frais, *Sow*, yaourt) ou ailleurs et adaptable aux jus ou soupes.
