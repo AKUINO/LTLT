@@ -69,6 +69,29 @@ couv_jupe_h         = 12;
 couv_caisson_h      = 42;
 couv_tole_ep        = 1.0;
 
+// F. Clapet
+// --- Dimensions du clapet (plus large et plus haut pour le recouvrement) ---
+recouvrement_lat  = 20;   // Debord de chaque cote (total = +50 mm)
+recouvrement_haut = 20;   // Debord en haut pour loger la vis papillon
+recouvrement_bas  = 0;   // Debord en bas (ajustable)
+clapet_ep         = 1.5;  // Epaisseur aluminium (mm)
+
+clapet_larg = ouverture_larg + 2 * recouvrement_lat;            // 320 mm
+clapet_haut = ouverture_haut + recouvrement_haut + recouvrement_bas; // 155 mm
+
+// --- Percages et encoches de fixation ---
+vis_diam       = 6.5;   // Passage libre pour vis M6
+encoche_haut_h = 18;    // Hauteur du trou oblong haut (jeu pour serrage/reglage)
+encoche_bas_h  = 22;    // Profondeur des 2 encoches ouvertes en bas (en U)
+marge_vis_lat  = 12;    // Distance des vis basses par rapport au bord lateral
+z_vis_bas      = 12;    // Hauteur de la butee des encoches basses
+z_vis_haut     = clapet_haut - 15; // Position vis papillon (haut centre)
+
+// --- Zone de decoupe gaz indicative (bas centre, a ajuster a la cisaille) ---
+afficher_decoupe_gaz = true;
+decoupe_gaz_larg     = 60;
+decoupe_gaz_haut     = 45;
+
 // ============================================================================
 // 2. MODULES 2D A PLAT (DECOUPE LASER / TRACAGE MANUEL DXF)
 // ============================================================================
@@ -109,6 +132,76 @@ module tole_2d_cheminee() {
         // Demi-encoche droite (180 x 195 mm)
         translate([L - ouverture_larg / 2, -0.5])
         square([ouverture_larg / 2 + 0.5, ouverture_haut + 0.5]);
+    }
+}
+
+// ============================================================================
+// 1. GEOMETRIE 2D (EXPORTABLE EN DXF / SVG)
+// ============================================================================
+module clapet_2d() {
+    difference() {
+        // Plaque principale (coins superieurs legerement arrondis)
+        hull() {
+            translate([0, 0]) square([clapet_larg, 20]);
+            translate([8, clapet_haut - 8]) circle(r = 8);
+            translate([clapet_larg - 8, clapet_haut - 8]) circle(r = 8);
+        }
+
+        // 1. Encoche / trou oblong en haut au centre (vis papillon M6)
+        hull() {
+            translate([clapet_larg / 2, z_vis_haut - encoche_haut_h / 2]) circle(d = vis_diam);
+            translate([clapet_larg / 2, z_vis_haut + encoche_haut_h / 2]) circle(d = vis_diam);
+        }
+
+        // 2. Deux encoches basses ouvertes vers le bas (emboitement sur vis non serrees)
+        for (x_vis = [marge_vis_lat, clapet_larg - marge_vis_lat]) {
+            hull() {
+                translate([x_vis, -1]) circle(d = vis_diam);
+                translate([x_vis, encoche_bas_h]) circle(d = vis_diam);
+            }
+        }
+
+        // 3. Decoupe indicative passage venturi / arrivees de gaz (a ajuster a la cisaille)
+        if (afficher_decoupe_gaz) {
+            hull() {
+                translate([clapet_larg / 2 - decoupe_gaz_larg / 2 + 10, -1])
+                    square([decoupe_gaz_larg - 20, 2]);
+                translate([clapet_larg / 2 - decoupe_gaz_larg / 2 + 10, decoupe_gaz_haut - 10])
+                    circle(r = 10);
+                translate([clapet_larg / 2 + decoupe_gaz_larg / 2 - 10, decoupe_gaz_haut - 10])
+                    circle(r = 10);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// 2. GEOMETRIE 3D (AVEC VISSERIE DE REPRESENTATION)
+// ============================================================================
+module clapet_3d() {
+    // Plaque aluminium
+    color("Silver")
+    linear_extrude(height = clapet_ep)
+    clapet_2d();
+
+    // Representation de la vis papillon (haut centre)
+    color("DarkGoldenrod")
+    translate([clapet_larg / 2, z_vis_haut, clapet_ep]) {
+        cylinder(h = 12, d = 6);
+        translate([0, 0, 10]) {
+            cylinder(h = 6, d = 12);
+            // Ailes du papillon
+            translate([-16, -2.5, 2]) cube([32, 5, 10]);
+        }
+    }
+
+    // Representation des 2 vis guides basses (non serrees)
+    color("DimGray")
+    for (x_vis = [marge_vis_lat, clapet_larg - marge_vis_lat]) {
+        translate([x_vis, z_vis_bas, clapet_ep]) {
+            cylinder(h = 10, d = 6);
+            translate([0, 0, 8]) cylinder(h = 4, d = 11); // Tete / rondelle d'arret
+        }
     }
 }
 
@@ -240,6 +333,36 @@ module piece_3d_cheminee_et_pieds() {
                 cube([18, 25, z_bas_cheminee + 50]);
                 translate([-2, -5, 0]) cube([25, 35, 4]);
             }
+        }
+    }
+}
+
+// ============================================================================
+// GEOMETRIE 3D (AVEC VISSERIE DE REPRESENTATION)
+// ============================================================================
+module clapet_3d() {
+    // Plaque aluminium
+    color("Silver")
+    linear_extrude(height = clapet_ep)
+    clapet_2d();
+
+    // Representation de la vis papillon (haut centre)
+    color("DarkGoldenrod")
+    translate([clapet_larg / 2, z_vis_haut, clapet_ep]) {
+        cylinder(h = 12, d = 6);
+        translate([0, 0, 10]) {
+            cylinder(h = 6, d = 12);
+            // Ailes du papillon
+            translate([-16, -2.5, 2]) cube([32, 5, 10]);
+        }
+    }
+
+    // Representation des 2 vis guides basses (non serrees)
+    color("DimGray")
+    for (x_vis = [marge_vis_lat, clapet_larg - marge_vis_lat]) {
+        translate([x_vis, z_vis_bas, clapet_ep]) {
+            cylinder(h = 10, d = 6);
+            translate([0, 0, 8]) cylinder(h = 4, d = 11); // Tete / rondelle d'arret
         }
     }
 }
@@ -382,6 +505,7 @@ if (mode_affichage == "assemblage") {
     difference() {
         union() {
             piece_3d_cheminee_et_pieds();
+            translate([clapet_larg / 2, -(cheminee_ext_diam / 2), z_bas_cheminee]) rotate([90,0,180]) clapet_3d();
             translate([0, 0, z_fond_cuve]) piece_3d_cuve_bain_marie();
             translate([0, 0, z_debut_isolant]) piece_3d_isolation_et_feuillards();
         }
@@ -402,6 +526,7 @@ else if (mode_affichage == "eclate") {
     // 3. Jupe-cheminee soulevee au-dessus du disque
     translate([0, 0, ecart_eclate * 1.8])
     piece_3d_cheminee_et_pieds();
+    translate([clapet_larg / 2, -(cheminee_ext_diam / 2) - ecart_eclate, ecart_eclate * 1.8]) rotate([90,0,180]) clapet_3d();
 
     // 4. Cuve bain-marie soulevee au-dessus de la cheminee
     z_cuve_ec = ecart_eclate * 1.8 + h_virole_cheminee + ecart_eclate;
@@ -433,6 +558,7 @@ else if (mode_affichage == "2d_cuve_fond") {
 }
 else if (mode_affichage == "2d_cheminee") {
     tole_2d_cheminee();
+    translate([0,610]) clapet_2d();
 }
 else if (mode_affichage == "2d_plateau_rechaud") {
     tole_2d_plateau_rechaud();

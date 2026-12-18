@@ -44,6 +44,12 @@ Each architectural choice results from an explicit trade-off between investment 
 | **3. Precise water dosing according to milk volume ($10\text{ to }20\text{ kg}$)** | Depending on whether containers are absent (hot pre-filling) or immersed, the water level in the tank changes for the same volume.                                                                                                                                                                                                                                                                                         | **Fixed ruler in the tank graduated from `1` to `10`** + **laminated paper reference sheet** indicating for each quantity of milk the number to aim for *empty* and *with containers*.                                                                                                                         |
 | **4. Resistance to combustion gases, burner, and probes**                     | Gases from the annular flue ($22\text{ mm}$) exit at $150\text{–}200\text{ °C}$ around the lid perimeter; an integrated burner is complex to repair.                                                                                                                                                                                                                                                                      | **Incombustible sandwich lid ($20\text{ mm}$)** made of thin stainless steel sheets ($1\text{ mm}$) riveted around a rigid insulating core ($18\text{ mm}$) + **commercial cast-iron gas stove** slipped under a tripod with an open windscreen + **digital dual-probe wired thermometer** passing through the top of the tank. |
 
+### Insulated Buffer Bucket (Pre-heating / Pre-cooling)
+To limit heat loss between two successive batches without adding extra plumbing, it is recommended to insulate the buffer bucket:
+* **Recommended dimensions:** A 20 L cylindrical food-grade polypropylene (PP, code 5) bucket (base diameter ~300–330 mm, height ~330–350 mm), which allows the basket or bottles to be submerged comfortably.
+* **Cost-effective insulation:** An outer wrap made of closed-cell foam (such as a camping mat/sleeping pad, 10–15 mm thick) or rock wool covered with an aluminum vapor barrier/sleeve, secured by two removable straps or bands.
+* **Lid:** The bucket’s original lid, lined with an insulating disc (15 mm foam or cork) to prevent evaporation while the bucket is sitting between cycles.
+
 ---
 
 ## 3. Hydraulic and Thermal Architecture of the System

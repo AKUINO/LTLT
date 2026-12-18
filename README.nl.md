@@ -44,6 +44,14 @@ Elke architectuurkeuze vloeit voort uit een expliciete afweging tussen investeri
 | **3. Nauwkeurige waterdosering volgens het melkvolume ($10\text{ tot }20\text{ kg}$)** | Afhankelijk van of de vaten afwezig zijn (warm voorvullen) of ondergedompeld, verandert het waterniveau in de kuip voor hetzelfde volume.                                                                                                                                                                                                                                                                                                 | **Vaste maatlat in de kuip met schaalverdeling van `1` tot `10`** + **gelamineerde papieren referentietabel** die voor elke hoeveelheid melk het te bereiken cijfer aangeeft *leeg* en *met vaten*.                                                                                                                          |
 | **4. Bestandheid tegen verbrandingsgassen, brander en sondes**                     | De gassen uit de ringvormige schoorsteen ($22\text{ mm}$) komen bij de rand van het deksel naar buiten met $150\text{–}200\text{ °C}$; een geïntegreerde brander is complex om te repareren.                                                                                                                                                                                                                                               | **Onbrandbaar sandwichdeksel ($20\text{ mm}$)** van dunne RVS-platen ($1\text{ mm}$) geklonken rond een stijve isolerende kern ($18\text{ mm}$) + **in de handel verkrijgbare gietijzeren gasbrander** onder een driepoot met open windscherm + **digitale thermometer met dubbele draadsonde** door de bovenkant van de kuip. |
 
+### Geïsoleerde bufferemmer (voorverwarmen/voorkoelen)
+Om warmteverlies tussen opeenvolgende batches te beperken zonder extra leidingwerk, wordt aanbevolen de bufferemmer te isoleren:
+* **Aanbevolen afmetingen:** Cilindrische emmer van voedselveilig polypropyleen (PP, code 5), **20 L** (diameter bodem ~300–330 mm, hoogte ~330–350 mm), waardoor de mand of flessen er comfortabel in kunnen worden ondergedompeld.
+
+* **Economische isolatie:** Buitenschaal van gesloten-celschuim (vergelijkbaar met kampeermatten/vloermatten, **10 tot 15 mm** dik) of steenwol onder een aluminium dampremmende laag/deksel, bevestigd met twee verwijderbare banden.
+
+* **Deksel:** Origineel emmerdeksel bekleed met een isolerende schijf (schuim of 15 mm kurk) om verdamping te voorkomen wanneer de emmer tussen de cycli niet in gebruik is.
+
 ---
 
 ## 3. Hydraulische en Thermische Architectuur van het Systeem
